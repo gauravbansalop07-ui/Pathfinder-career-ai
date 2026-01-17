@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { PageHeader } from '@/components/PageHeader';
 import { Star, Crown, Calendar, Clock, CreditCard, Sparkles } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
@@ -41,10 +42,11 @@ export default function Mentors() {
 
   return (
     <div className="p-6 max-w-6xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-3xl font-display font-bold mb-2">Expert <span className="text-gradient-purple">Mentors</span></h1>
-        <p className="text-muted-foreground">Connect with IITians, doctors, and industry experts for personalized guidance.</p>
-      </div>
+      <PageHeader 
+        title="Expert Mentors"
+        subtitle="Connect with IITians, doctors, and industry experts for personalized guidance."
+        backTo="/"
+      />
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {mentors.map((mentor) => (

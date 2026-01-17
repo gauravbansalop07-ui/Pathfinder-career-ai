@@ -12,7 +12,11 @@ import {
   Trophy,
   Target,
   Rocket,
-  BookOpen
+  BookOpen,
+  GraduationCap,
+  Briefcase,
+  ClipboardList,
+  Play
 } from 'lucide-react';
 import { STREAM_LABELS, AcademicStream } from '@/types';
 
@@ -40,7 +44,7 @@ export default function Home() {
             <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-secondary/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '-3s' }} />
           </div>
 
-          <div className="relative max-w-6xl mx-auto px-4 py-20 md:py-32">
+          <div className="relative max-w-6xl mx-auto px-4 py-16 md:py-24">
             <div className="text-center space-y-8">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm">
@@ -74,10 +78,10 @@ export default function Home() {
                   size="lg"
                   variant="outline"
                   className="border-border/50 hover:bg-muted/50"
-                  onClick={() => navigate('/coach')}
+                  onClick={() => navigate('/quiz')}
                 >
-                  <MessageSquare className="w-5 h-5 mr-2" />
-                  Try AI Coach Free
+                  <ClipboardList className="w-5 h-5 mr-2" />
+                  Take Career Quiz
                 </Button>
               </div>
 
@@ -97,6 +101,64 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Demo Portals Section */}
+        <div className="max-w-6xl mx-auto px-4 py-12">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl md:text-3xl font-display font-bold mb-2">
+              Experience <span className="text-gradient-purple">PathFinder</span>
+            </h2>
+            <p className="text-muted-foreground">Try our demo portals to see the platform in action</p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* Student Demo Portal */}
+            <Card className="glass-card-hover border-border/30 overflow-hidden group">
+              <div className="h-40 bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center relative">
+                <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+                <GraduationCap className="w-20 h-20 text-primary/50 group-hover:scale-110 transition-transform" />
+              </div>
+              <CardContent className="p-6">
+                <h3 className="text-xl font-display font-semibold mb-2">Student Portal Demo</h3>
+                <p className="text-muted-foreground text-sm mb-4">
+                  Take a career discovery quiz, get AI-powered roadmap, explore colleges, skills, and job opportunities.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <span className="px-2 py-1 bg-primary/10 text-primary rounded text-xs">Career Quiz</span>
+                  <span className="px-2 py-1 bg-primary/10 text-primary rounded text-xs">3D Roadmap</span>
+                  <span className="px-2 py-1 bg-primary/10 text-primary rounded text-xs">AI Coach</span>
+                  <span className="px-2 py-1 bg-primary/10 text-primary rounded text-xs">Job Portal</span>
+                </div>
+                <Button className="w-full btn-gradient" onClick={() => navigate('/quiz')}>
+                  <Play className="w-4 h-4 mr-2" /> Start Student Demo
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Mentor Demo Portal */}
+            <Card className="glass-card-hover border-border/30 overflow-hidden group">
+              <div className="h-40 bg-gradient-to-br from-secondary/20 to-secondary/5 flex items-center justify-center relative">
+                <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+                <Briefcase className="w-20 h-20 text-secondary/50 group-hover:scale-110 transition-transform" />
+              </div>
+              <CardContent className="p-6">
+                <h3 className="text-xl font-display font-semibold mb-2">Mentor Portal Demo</h3>
+                <p className="text-muted-foreground text-sm mb-4">
+                  Browse expert mentors, book 1:1 sessions, get personalized guidance from IITians and industry experts.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <span className="px-2 py-1 bg-secondary/10 text-secondary rounded text-xs">Expert Mentors</span>
+                  <span className="px-2 py-1 bg-secondary/10 text-secondary rounded text-xs">1:1 Sessions</span>
+                  <span className="px-2 py-1 bg-secondary/10 text-secondary rounded text-xs">Video Calls</span>
+                  <span className="px-2 py-1 bg-secondary/10 text-secondary rounded text-xs">Premium Access</span>
+                </div>
+                <Button className="w-full bg-secondary hover:bg-secondary/90" onClick={() => navigate('/mentors')}>
+                  <Play className="w-4 h-4 mr-2" /> Explore Mentors
+                </Button>
+              </CardContent>
+            </Card>
           </div>
         </div>
 
@@ -247,7 +309,24 @@ export default function Home() {
       )}
 
       {/* Quick Actions */}
-      <div className="grid md:grid-cols-3 gap-4">
+      <div className="grid md:grid-cols-4 gap-4">
+        <Link to="/quiz">
+          <Card className="glass-card-hover border-border/30 h-full cursor-pointer group">
+            <CardContent className="p-6">
+              <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4 group-hover:neon-glow-purple transition-all">
+                <ClipboardList className="w-6 h-6 text-primary" />
+              </div>
+              <h3 className="font-display font-semibold mb-1">Take Quiz</h3>
+              <p className="text-sm text-muted-foreground mb-3">
+                Discover your career path
+              </p>
+              <div className="flex items-center text-primary text-sm font-medium">
+                Start now <ArrowRight className="w-4 h-4 ml-1" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+
         <Link to="/coach">
           <Card className="glass-card-hover border-border/30 h-full cursor-pointer group">
             <CardContent className="p-6">
@@ -256,7 +335,7 @@ export default function Home() {
               </div>
               <h3 className="font-display font-semibold mb-1">Ask The Oracle</h3>
               <p className="text-sm text-muted-foreground mb-3">
-                Get personalized career advice from our AI counselor
+                Get AI career advice
               </p>
               <div className="flex items-center text-primary text-sm font-medium">
                 Start chatting <ArrowRight className="w-4 h-4 ml-1" />
@@ -273,7 +352,7 @@ export default function Home() {
               </div>
               <h3 className="font-display font-semibold mb-1">Explore Galaxy</h3>
               <p className="text-sm text-muted-foreground mb-3">
-                View your 3D career roadmap and plan your path
+                View your 3D roadmap
               </p>
               <div className="flex items-center text-secondary text-sm font-medium">
                 View roadmap <ArrowRight className="w-4 h-4 ml-1" />
@@ -290,7 +369,7 @@ export default function Home() {
               </div>
               <h3 className="font-display font-semibold mb-1">Find a Mentor</h3>
               <p className="text-sm text-muted-foreground mb-3">
-                Book sessions with industry experts
+                Book expert sessions
               </p>
               <div className="flex items-center text-primary text-sm font-medium">
                 Browse mentors <ArrowRight className="w-4 h-4 ml-1" />
@@ -299,6 +378,28 @@ export default function Home() {
           </Card>
         </Link>
       </div>
+
+      {/* Dashboard Link for users who took quiz */}
+      <Card className="glass-card border-secondary/30 bg-secondary/5">
+        <CardContent className="p-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                <Target className="w-6 h-6 text-secondary" />
+              </div>
+              <div>
+                <h3 className="font-display font-semibold mb-1">Your AI Dashboard</h3>
+                <p className="text-sm text-muted-foreground">
+                  Access personalized skills, courses, college suggestions, and job opportunities based on your profile.
+                </p>
+              </div>
+            </div>
+            <Button className="bg-secondary hover:bg-secondary/90" onClick={() => navigate('/dashboard')}>
+              Open Dashboard <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Onboarding prompt if stream not selected */}
       {!profile?.stream && (
@@ -312,12 +413,12 @@ export default function Home() {
                 <div>
                   <h3 className="font-display font-semibold mb-1">Complete Your Profile</h3>
                   <p className="text-sm text-muted-foreground">
-                    Select your academic stream to get personalized career recommendations and unlock your 3D roadmap.
+                    Take our career quiz to get personalized recommendations and unlock your 3D roadmap.
                   </p>
                 </div>
               </div>
-              <Button className="btn-gradient text-primary-foreground" onClick={() => navigate('/roadmap')}>
-                Select Stream
+              <Button className="btn-gradient text-primary-foreground" onClick={() => navigate('/quiz')}>
+                Take Career Quiz
               </Button>
             </div>
           </CardContent>
