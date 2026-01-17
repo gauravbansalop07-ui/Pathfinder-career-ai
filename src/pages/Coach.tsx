@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { PageHeader } from '@/components/PageHeader';
 import { Send, Mic, Sparkles, Bot, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -101,15 +102,12 @@ export default function Coach() {
     <div className="h-[calc(100vh-3.5rem)] md:h-screen flex flex-col">
       {/* Header */}
       <div className="p-4 border-b border-border glass-card rounded-none">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center neon-glow-purple">
-            <Sparkles className="w-5 h-5 text-primary-foreground" />
-          </div>
-          <div>
-            <h1 className="font-display font-bold text-lg">The Oracle</h1>
-            <p className="text-xs text-muted-foreground">Your AI Career Counselor</p>
-          </div>
-        </div>
+        <PageHeader 
+          title="The Oracle" 
+          subtitle="Your AI Career Counselor"
+          backTo="/"
+          className="mb-0"
+        />
       </div>
 
       {/* Messages */}
