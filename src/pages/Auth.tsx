@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
+import { useGuestMode } from '@/hooks/useGuestMode';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
-import { Sparkles, Mail, Lock, User, ArrowRight, Loader2, ArrowLeft } from 'lucide-react';
+import { Sparkles, Mail, Lock, User, ArrowRight, Loader2, ArrowLeft, UserCircle2, Rocket, Zap } from 'lucide-react';
 import { z } from 'zod';
 
 const emailSchema = z.string().email('Please enter a valid email address');
@@ -17,6 +19,7 @@ const nameSchema = z.string().min(2, 'Name must be at least 2 characters');
 export default function Auth() {
   const navigate = useNavigate();
   const { signIn, signUp, user, loading: authLoading } = useAuth();
+  const { enterGuestMode, isGuestMode } = useGuestMode();
   const { toast } = useToast();
   
   const [isLoading, setIsLoading] = useState(false);
@@ -28,12 +31,12 @@ export default function Auth() {
   const [fullName, setFullName] = useState('');
   const [errors, setErrors] = useState<{ email?: string; password?: string; name?: string }>({});
 
-  // Redirect if already authenticated
+  // Redirect if already authenticated or in guest mode
   useEffect(() => {
-    if (user && !authLoading) {
+    if ((user && !authLoading) || isGuestMode) {
       navigate('/');
     }
-  }, [user, authLoading, navigate]);
+  }, [user, authLoading, isGuestMode, navigate]);
 
   const validateForm = (isSignup: boolean) => {
     const newErrors: typeof errors = {};
@@ -121,10 +124,24 @@ export default function Auth() {
     }
   };
 
+  const handleGuestLogin = () => {
+    enterGuestMode();
+    toast({
+      title: '🚀 Guest Mode Activated!',
+      description: 'Explore PathFinder with full demo access. No signup required!',
+    });
+    navigate('/quiz');
+  };
+
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      <div className="min-h-screen flex items-center justify-center stars-bg">
+        <div className="text-center space-y-4">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center neon-glow-purple animate-pulse">
+            <Sparkles className="w-8 h-8 text-primary-foreground" />
+          </div>
+          <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto" />
+        </div>
       </div>
     );
   }
@@ -140,19 +157,20 @@ export default function Auth() {
 
       {/* Background effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-float" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '-3s' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl" />
       </div>
 
-      <Card className="w-full max-w-md glass-card border-border/30 relative z-10">
+      <Card className="w-full max-w-md glass-card border-border/30 relative z-10 shadow-2xl">
         <CardHeader className="text-center pb-2">
           {/* Logo */}
           <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center neon-glow-purple">
-              <Sparkles className="w-8 h-8 text-primary-foreground" />
+            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary via-purple-500 to-secondary flex items-center justify-center neon-glow-purple transform hover:scale-105 transition-transform">
+              <Sparkles className="w-10 h-10 text-primary-foreground" />
             </div>
           </div>
-          <CardTitle className="text-2xl font-display text-gradient-purple">
+          <CardTitle className="text-3xl font-display text-gradient-purple">
             PathFinder
           </CardTitle>
           <CardDescription className="text-muted-foreground">
@@ -160,13 +178,47 @@ export default function Auth() {
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="pt-4">
+        <CardContent className="pt-4 space-y-6">
+          {/* Guest Mode CTA - Prominent */}
+          <div className="relative">
+            <div className="absolute -inset-1 bg-gradient-to-r from-primary via-purple-500 to-secondary rounded-xl blur opacity-30 animate-pulse" />
+            <Button
+              onClick={handleGuestLogin}
+              className="relative w-full h-14 bg-gradient-to-r from-primary/20 via-purple-500/20 to-secondary/20 border-2 border-primary/50 hover:border-primary text-foreground hover:bg-primary/30 transition-all duration-300 group"
+              variant="outline"
+            >
+              <div className="flex items-center justify-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                  <Rocket className="w-5 h-5 text-white" />
+                </div>
+                <div className="text-left">
+                  <p className="font-semibold text-base">Try Demo Mode</p>
+                  <p className="text-xs text-muted-foreground">No signup required • Full access</p>
+                </div>
+              </div>
+              <Zap className="w-5 h-5 text-secondary ml-auto group-hover:animate-pulse" />
+            </Button>
+          </div>
+
+          <div className="relative">
+            <Separator className="bg-border/50" />
+            <span className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-3 text-xs text-muted-foreground">
+              or continue with email
+            </span>
+          </div>
+
           <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as 'login' | 'signup')}>
-            <TabsList className="grid w-full grid-cols-2 mb-6 bg-muted/50">
-              <TabsTrigger value="login" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <TabsList className="grid w-full grid-cols-2 mb-6 bg-muted/50 h-12">
+              <TabsTrigger 
+                value="login" 
+                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground h-10 text-base"
+              >
                 Sign In
               </TabsTrigger>
-              <TabsTrigger value="signup" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+              <TabsTrigger 
+                value="signup" 
+                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground h-10 text-base"
+              >
                 Sign Up
               </TabsTrigger>
             </TabsList>
@@ -183,7 +235,7 @@ export default function Auth() {
                       placeholder="you@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="pl-10 bg-input/50 border-border/50 focus:border-primary"
+                      className="pl-10 h-12 bg-input/50 border-border/50 focus:border-primary transition-colors"
                     />
                   </div>
                   {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
@@ -199,7 +251,7 @@ export default function Auth() {
                       placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="pl-10 bg-input/50 border-border/50 focus:border-primary"
+                      className="pl-10 h-12 bg-input/50 border-border/50 focus:border-primary transition-colors"
                     />
                   </div>
                   {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
@@ -207,13 +259,13 @@ export default function Auth() {
 
                 <Button
                   type="submit"
-                  className="w-full btn-gradient text-primary-foreground"
+                  className="w-full h-12 btn-gradient text-primary-foreground text-base"
                   disabled={isLoading}
                 >
                   {isLoading ? (
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                    <Loader2 className="w-5 h-5 animate-spin mr-2" />
                   ) : (
-                    <ArrowRight className="w-4 h-4 mr-2" />
+                    <ArrowRight className="w-5 h-5 mr-2" />
                   )}
                   Sign In
                 </Button>
@@ -232,7 +284,7 @@ export default function Auth() {
                       placeholder="John Doe"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="pl-10 bg-input/50 border-border/50 focus:border-primary"
+                      className="pl-10 h-12 bg-input/50 border-border/50 focus:border-primary transition-colors"
                     />
                   </div>
                   {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
@@ -248,7 +300,7 @@ export default function Auth() {
                       placeholder="you@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="pl-10 bg-input/50 border-border/50 focus:border-primary"
+                      className="pl-10 h-12 bg-input/50 border-border/50 focus:border-primary transition-colors"
                     />
                   </div>
                   {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
@@ -264,7 +316,7 @@ export default function Auth() {
                       placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="pl-10 bg-input/50 border-border/50 focus:border-primary"
+                      className="pl-10 h-12 bg-input/50 border-border/50 focus:border-primary transition-colors"
                     />
                   </div>
                   {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
@@ -272,13 +324,13 @@ export default function Auth() {
 
                 <Button
                   type="submit"
-                  className="w-full btn-gradient text-primary-foreground"
+                  className="w-full h-12 btn-gradient text-primary-foreground text-base"
                   disabled={isLoading}
                 >
                   {isLoading ? (
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                    <Loader2 className="w-5 h-5 animate-spin mr-2" />
                   ) : (
-                    <Sparkles className="w-4 h-4 mr-2" />
+                    <Sparkles className="w-5 h-5 mr-2" />
                   )}
                   Create Account
                 </Button>
@@ -287,7 +339,7 @@ export default function Auth() {
           </Tabs>
         </CardContent>
 
-        <CardFooter className="flex flex-col text-center text-sm text-muted-foreground">
+        <CardFooter className="flex flex-col text-center text-sm text-muted-foreground pt-0">
           <p>
             By continuing, you agree to PathFinder's Terms of Service and Privacy Policy
           </p>
