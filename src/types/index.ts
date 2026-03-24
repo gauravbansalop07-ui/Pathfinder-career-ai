@@ -12,6 +12,7 @@ export interface Profile {
   stream: AcademicStream | null;
   subscription_tier: SubscriptionTier;
   onboarding_completed: boolean;
+  quiz_data?: Record<string, any>;
   created_at: string;
   updated_at: string;
 }

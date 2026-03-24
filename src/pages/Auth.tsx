@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
-import { useGuestMode } from '@/hooks/useGuestMode';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -19,7 +18,6 @@ const nameSchema = z.string().min(2, 'Name must be at least 2 characters');
 export default function Auth() {
   const navigate = useNavigate();
   const { signIn, signUp, user, loading: authLoading } = useAuth();
-  const { enterGuestMode, isGuestMode } = useGuestMode();
   const { toast } = useToast();
   
   const [isLoading, setIsLoading] = useState(false);
@@ -31,12 +29,12 @@ export default function Auth() {
   const [fullName, setFullName] = useState('');
   const [errors, setErrors] = useState<{ email?: string; password?: string; name?: string }>({});
 
-  // Redirect if already authenticated or in guest mode
+  // Redirect if already authenticated
   useEffect(() => {
-    if ((user && !authLoading) || isGuestMode) {
+    if (user && !authLoading) {
       navigate('/');
     }
-  }, [user, authLoading, isGuestMode, navigate]);
+  }, [user, authLoading, navigate]);
 
   const validateForm = (isSignup: boolean) => {
     const newErrors: typeof errors = {};
@@ -124,14 +122,7 @@ export default function Auth() {
     }
   };
 
-  const handleGuestLogin = () => {
-    enterGuestMode();
-    toast({
-      title: '🚀 Guest Mode Activated!',
-      description: 'Explore PathFinder with full demo access. No signup required!',
-    });
-    navigate('/quiz');
-  };
+
 
   if (authLoading) {
     return (
@@ -179,33 +170,7 @@ export default function Auth() {
         </CardHeader>
 
         <CardContent className="pt-4 space-y-6">
-          {/* Guest Mode CTA - Prominent */}
-          <div className="relative">
-            <div className="absolute -inset-1 bg-gradient-to-r from-primary via-purple-500 to-secondary rounded-xl blur opacity-30 animate-pulse" />
-            <Button
-              onClick={handleGuestLogin}
-              className="relative w-full h-14 bg-gradient-to-r from-primary/20 via-purple-500/20 to-secondary/20 border-2 border-primary/50 hover:border-primary text-foreground hover:bg-primary/30 transition-all duration-300 group"
-              variant="outline"
-            >
-              <div className="flex items-center justify-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-                  <Rocket className="w-5 h-5 text-white" />
-                </div>
-                <div className="text-left">
-                  <p className="font-semibold text-base">Try Demo Mode</p>
-                  <p className="text-xs text-muted-foreground">No signup required • Full access</p>
-                </div>
-              </div>
-              <Zap className="w-5 h-5 text-secondary ml-auto group-hover:animate-pulse" />
-            </Button>
-          </div>
 
-          <div className="relative">
-            <Separator className="bg-border/50" />
-            <span className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-3 text-xs text-muted-foreground">
-              or continue with email
-            </span>
-          </div>
 
           <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as 'login' | 'signup')}>
             <TabsList className="grid w-full grid-cols-2 mb-6 bg-muted/50 h-12">

@@ -1,16 +1,15 @@
 import { useAuth } from '@/hooks/useAuth';
-import { useGuestMode } from '@/hooks/useGuestMode';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
-import { 
-  MessageSquare, 
-  Map, 
-  Users, 
-  Sparkles, 
-  ArrowRight, 
+import {
+  MessageSquare,
+  Map,
+  Users,
+  Sparkles,
+  ArrowRight,
   Trophy,
   Target,
   Rocket,
@@ -22,17 +21,20 @@ import {
   Zap,
   Star,
   TrendingUp,
-  CheckCircle2
+  CheckCircle2,
 } from 'lucide-react';
 import { STREAM_LABELS, AcademicStream } from '@/types';
+import { AnimatedStats, HowItWorks } from '@/components/HomeHero';
+
 
 export default function Home() {
   const { user, profile, loading } = useAuth();
-  const { isGuestMode, guestProfile } = useGuestMode();
   const navigate = useNavigate();
 
-  const isAuthenticated = user || isGuestMode;
-  const displayName = user ? profile?.full_name : guestProfile?.full_name;
+  const isAuthenticated = !!user;
+  const displayName = profile?.full_name;
+  
+  const hasCompletedQuiz = profile?.onboarding_completed || localStorage.getItem('quizAnswers');
 
   if (loading) {
     return (
@@ -102,105 +104,16 @@ export default function Home() {
                 </Button>
               </div>
 
-              {/* Stats */}
-              <div className="grid grid-cols-3 gap-8 max-w-lg mx-auto pt-12">
-                <div className="text-center group">
-                  <div className="text-3xl md:text-4xl font-display font-bold text-gradient-purple group-hover:scale-110 transition-transform">50K+</div>
-                  <div className="text-sm text-muted-foreground mt-1">Students Guided</div>
-                </div>
-                <div className="text-center group">
-                  <div className="text-3xl md:text-4xl font-display font-bold text-gradient-emerald group-hover:scale-110 transition-transform">200+</div>
-                  <div className="text-sm text-muted-foreground mt-1">Expert Mentors</div>
-                </div>
-                <div className="text-center group">
-                  <div className="text-3xl md:text-4xl font-display font-bold text-gradient-mixed group-hover:scale-110 transition-transform">4.9★</div>
-                  <div className="text-sm text-muted-foreground mt-1">User Rating</div>
-                </div>
-              </div>
+              {/* Stats — animated counters */}
+              <AnimatedStats />
             </div>
           </div>
         </div>
 
-        {/* Demo Portals Section */}
-        <div className="max-w-6xl mx-auto px-4 py-16">
-          <div className="text-center mb-12">
-            <Badge variant="outline" className="mb-4 text-primary border-primary/30">
-              <Zap className="w-3 h-3 mr-1" /> Try Now
-            </Badge>
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-3">
-              Experience <span className="text-gradient-purple">PathFinder</span>
-            </h2>
-            <p className="text-muted-foreground text-lg">Try our interactive demos - no signup required</p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Student Demo Portal */}
-            <Card className="glass-card-hover border-border/30 overflow-hidden group relative">
-              <div className="absolute top-4 right-4 z-10">
-                <Badge className="bg-primary/90 text-primary-foreground">
-                  <Star className="w-3 h-3 mr-1" /> Popular
-                </Badge>
-              </div>
-              <div className="h-48 bg-gradient-to-br from-primary/30 via-primary/10 to-transparent flex items-center justify-center relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-                <div className="absolute inset-0 stars-bg opacity-50" />
-                <GraduationCap className="w-24 h-24 text-primary/60 group-hover:scale-110 group-hover:text-primary transition-all duration-500" />
-              </div>
-              <CardContent className="p-6 space-y-4">
-                <div>
-                  <h3 className="text-2xl font-display font-semibold mb-2">Student Portal</h3>
-                  <p className="text-muted-foreground">
-                    Take a career discovery quiz, get AI-powered roadmap, explore colleges, skills, and job opportunities.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="secondary" className="bg-primary/10 text-primary border-0">Career Quiz</Badge>
-                  <Badge variant="secondary" className="bg-primary/10 text-primary border-0">3D Roadmap</Badge>
-                  <Badge variant="secondary" className="bg-primary/10 text-primary border-0">AI Coach</Badge>
-                  <Badge variant="secondary" className="bg-primary/10 text-primary border-0">Job Portal</Badge>
-                </div>
-                <Button className="w-full btn-gradient h-12 text-base" onClick={() => navigate('/quiz')}>
-                  <Play className="w-5 h-5 mr-2" /> Start Student Demo
-                </Button>
-              </CardContent>
-            </Card>
 
-            {/* Mentor Demo Portal */}
-            <Card className="glass-card-hover border-border/30 overflow-hidden group relative">
-              <div className="absolute top-4 right-4 z-10">
-                <Badge variant="outline" className="border-secondary/50 text-secondary">
-                  <TrendingUp className="w-3 h-3 mr-1" /> Premium
-                </Badge>
-              </div>
-              <div className="h-48 bg-gradient-to-br from-secondary/30 via-secondary/10 to-transparent flex items-center justify-center relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-                <div className="absolute inset-0 stars-bg opacity-50" />
-                <Briefcase className="w-24 h-24 text-secondary/60 group-hover:scale-110 group-hover:text-secondary transition-all duration-500" />
-              </div>
-              <CardContent className="p-6 space-y-4">
-                <div>
-                  <h3 className="text-2xl font-display font-semibold mb-2">Mentor Portal</h3>
-                  <p className="text-muted-foreground">
-                    Browse expert mentors, book 1:1 sessions, get personalized guidance from IITians and industry experts.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="secondary" className="bg-secondary/10 text-secondary border-0">Expert Mentors</Badge>
-                  <Badge variant="secondary" className="bg-secondary/10 text-secondary border-0">1:1 Sessions</Badge>
-                  <Badge variant="secondary" className="bg-secondary/10 text-secondary border-0">Video Calls</Badge>
-                  <Badge variant="secondary" className="bg-secondary/10 text-secondary border-0">Career Advice</Badge>
-                </div>
-                <Button 
-                  variant="outline" 
-                  className="w-full h-12 text-base border-secondary/50 text-secondary hover:bg-secondary/10" 
-                  onClick={() => navigate('/mentors')}
-                >
-                  <Play className="w-5 h-5 mr-2" /> Explore Mentors
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
+
+        {/* How It Works Section */}
+        <HowItWorks />
 
         {/* Features Section */}
         <div className="max-w-6xl mx-auto px-4 py-16">
@@ -278,10 +191,8 @@ export default function Home() {
     );
   }
 
-  // Dashboard for authenticated users (including guests)
-  const firstName = displayName?.split(' ')[0] || 'Explorer';
+  const firstName = displayName?.split(' ')[0] || 'User';
   const progress = 35;
-  const isGuest = isGuestMode && !user;
 
   return (
     <div className="p-6 max-w-6xl mx-auto space-y-8">
@@ -291,220 +202,195 @@ export default function Home() {
           <h1 className="text-3xl md:text-4xl font-display font-bold">
             Welcome, <span className="text-gradient-purple">{firstName}</span>!
           </h1>
-          {isGuest && (
-            <Badge variant="secondary" className="bg-secondary/20 text-secondary text-sm">
-              <Zap className="w-3 h-3 mr-1" /> Demo Mode
-            </Badge>
-          )}
         </div>
         <p className="text-muted-foreground">
-          {isGuest 
-            ? "You're exploring PathFinder in demo mode. Sign up to save your progress!"
-            : "Continue your journey to career clarity. Here's your progress so far."
-          }
+          Continue your journey to career clarity. Here's your progress so far.
         </p>
       </div>
 
-      {/* Guest Mode Banner */}
-      {isGuest && (
-        <Card className="glass-card border-secondary/30 bg-gradient-to-r from-secondary/10 via-transparent to-primary/10">
-          <CardContent className="p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center">
-                <Rocket className="w-5 h-5 text-secondary" />
-              </div>
-              <div>
-                <p className="font-medium">Enjoying the demo?</p>
-                <p className="text-sm text-muted-foreground">Sign up to save your progress and unlock all features</p>
-              </div>
+      {/* Quick Actions conditionally rendered */}
+      {!hasCompletedQuiz ? (
+        <Card className="glass-card border-primary/30 mt-8 custom-scrollbar">
+          <CardContent className="p-12 text-center">
+            <div className="w-20 h-20 rounded-full bg-primary/20 flex flex-col items-center justify-center mx-auto mb-6">
+              <ClipboardList className="w-10 h-10 text-primary" />
             </div>
-            <Button onClick={() => navigate('/auth')} className="btn-gradient shrink-0">
-              Create Free Account
+            <h2 className="text-2xl font-display font-bold mb-4">You're almost there!</h2>
+            <p className="text-muted-foreground mb-8 max-w-md mx-auto">
+              Please complete our 60-second AI Career Quiz so we can generate your personalized roadmap, dashboard, and matches.
+            </p>
+            <Button size="lg" className="btn-gradient" onClick={() => navigate('/quiz')}>
+              Take the Quiz Now <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
           </CardContent>
         </Card>
-      )}
+      ) : (
+        <>
+          {/* Quick Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <Card className="glass-card border-border/30 hover:neon-glow-purple transition-all cursor-pointer group" onClick={() => navigate('/roadmap')}>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Target className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-display font-bold">{progress}%</p>
+                    <p className="text-xs text-muted-foreground">Roadmap Progress</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
-      {/* Quick Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="glass-card border-border/30 hover:neon-glow-purple transition-all cursor-pointer group" onClick={() => navigate('/roadmap')}>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Target className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-2xl font-display font-bold">{progress}%</p>
-                <p className="text-xs text-muted-foreground">Roadmap Progress</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            <Card className="glass-card border-border/30 hover:neon-glow-emerald transition-all cursor-pointer group" onClick={() => navigate('/coach')}>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <MessageSquare className="w-5 h-5 text-secondary" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-display font-bold">12</p>
+                    <p className="text-xs text-muted-foreground">AI Conversations</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
-        <Card className="glass-card border-border/30 hover:neon-glow-emerald transition-all cursor-pointer group" onClick={() => navigate('/coach')}>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <MessageSquare className="w-5 h-5 text-secondary" />
-              </div>
-              <div>
-                <p className="text-2xl font-display font-bold">12</p>
-                <p className="text-xs text-muted-foreground">AI Conversations</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            <Card className="glass-card border-border/30 hover:neon-glow-purple transition-all cursor-pointer group" onClick={() => navigate('/dashboard')}>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <BookOpen className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-display font-bold">5</p>
+                    <p className="text-xs text-muted-foreground">Resources Saved</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
-        <Card className="glass-card border-border/30 hover:neon-glow-purple transition-all cursor-pointer group" onClick={() => navigate('/dashboard')}>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <BookOpen className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-2xl font-display font-bold">5</p>
-                <p className="text-xs text-muted-foreground">Resources Saved</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            <Card className="glass-card border-border/30 hover:neon-glow-emerald transition-all cursor-pointer group" onClick={() => navigate('/mentors')}>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Trophy className="w-5 h-5 text-secondary" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-display font-bold">3</p>
+                    <p className="text-xs text-muted-foreground">Milestones Done</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
 
-        <Card className="glass-card border-border/30 hover:neon-glow-emerald transition-all cursor-pointer group" onClick={() => navigate('/mentors')}>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Trophy className="w-5 h-5 text-secondary" />
-              </div>
-              <div>
-                <p className="text-2xl font-display font-bold">3</p>
-                <p className="text-xs text-muted-foreground">Milestones Done</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Stream Badge & Progress */}
-      {(profile?.stream || isGuest) && (
+          {/* Stream Badge & Progress */}
+      {profile?.stream && (
         <Card className="glass-card border-border/30">
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 text-primary text-sm mb-2">
                   <Sparkles className="w-3 h-3" />
-                  {profile?.stream ? STREAM_LABELS[profile.stream as AcademicStream] : 'PCM Stream (Demo)'}
+                  {STREAM_LABELS[profile.stream as AcademicStream]}
                 </div>
-                <h3 className="text-lg font-display font-semibold">Your Career Roadmap</h3>
-                <p className="text-sm text-muted-foreground">
-                  You're making great progress! Complete more milestones to unlock new opportunities.
-                </p>
-              </div>
-              <div className="w-full md:w-64">
-                <div className="flex justify-between text-sm mb-2">
-                  <span className="text-muted-foreground">Overall Progress</span>
-                  <span className="font-medium text-primary">{progress}%</span>
+                    <h3 className="text-lg font-display font-semibold">Your Career Roadmap</h3>
+                    <p className="text-sm text-muted-foreground">
+                      You're making great progress! Complete more milestones to unlock new opportunities.
+                    </p>
+                  </div>
+                  <div className="w-full md:w-64">
+                    <div className="flex justify-between text-sm mb-2">
+                      <span className="text-muted-foreground">Overall Progress</span>
+                      <span className="font-medium text-primary">{progress}%</span>
+                    </div>
+                    <Progress value={progress} className="h-2" />
+                  </div>
                 </div>
-                <Progress value={progress} className="h-2" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      )}
+              </CardContent>
+            </Card>
+          )}
 
-      {/* Quick Actions */}
-      <div className="grid md:grid-cols-4 gap-4">
-        <Link to="/quiz">
-          <Card className="glass-card-hover border-border/30 h-full cursor-pointer group">
-            <CardContent className="p-6">
-              <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4 group-hover:neon-glow-purple group-hover:scale-110 transition-all">
-                <ClipboardList className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="font-display font-semibold mb-1">Take Quiz</h3>
-              <p className="text-sm text-muted-foreground mb-3">
-                Discover your career path
-              </p>
-              <div className="flex items-center text-primary text-sm font-medium">
-                Start now <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
+          {/* Quick Actions */}
+          <div className="grid md:grid-cols-3 gap-4">
+            <Link to="/coach">
+              <Card className="glass-card-hover border-border/30 h-full cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4 group-hover:neon-glow-purple group-hover:scale-110 transition-all">
+                    <MessageSquare className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="font-display font-semibold mb-1">Ask The Oracle</h3>
+                  <p className="text-sm text-muted-foreground mb-3">
+                    Get AI career advice
+                  </p>
+                  <div className="flex items-center text-primary text-sm font-medium">
+                    Start chatting <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
 
-        <Link to="/coach">
-          <Card className="glass-card-hover border-border/30 h-full cursor-pointer group">
-            <CardContent className="p-6">
-              <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4 group-hover:neon-glow-purple group-hover:scale-110 transition-all">
-                <MessageSquare className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="font-display font-semibold mb-1">Ask The Oracle</h3>
-              <p className="text-sm text-muted-foreground mb-3">
-                Get AI career advice
-              </p>
-              <div className="flex items-center text-primary text-sm font-medium">
-                Start chatting <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
+            <Link to="/roadmap">
+              <Card className="glass-card-hover border-border/30 h-full cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center mb-4 group-hover:neon-glow-emerald group-hover:scale-110 transition-all">
+                    <Map className="w-6 h-6 text-secondary" />
+                  </div>
+                  <h3 className="font-display font-semibold mb-1">Explore Galaxy</h3>
+                  <p className="text-sm text-muted-foreground mb-3">
+                    View your 3D roadmap
+                  </p>
+                  <div className="flex items-center text-secondary text-sm font-medium">
+                    View roadmap <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
 
-        <Link to="/roadmap">
-          <Card className="glass-card-hover border-border/30 h-full cursor-pointer group">
-            <CardContent className="p-6">
-              <div className="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center mb-4 group-hover:neon-glow-emerald group-hover:scale-110 transition-all">
-                <Map className="w-6 h-6 text-secondary" />
-              </div>
-              <h3 className="font-display font-semibold mb-1">Explore Galaxy</h3>
-              <p className="text-sm text-muted-foreground mb-3">
-                View your 3D roadmap
-              </p>
-              <div className="flex items-center text-secondary text-sm font-medium">
-                View roadmap <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
-
-        <Link to="/mentors">
-          <Card className="glass-card-hover border-border/30 h-full cursor-pointer group">
-            <CardContent className="p-6">
-              <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4 group-hover:neon-glow-purple group-hover:scale-110 transition-all">
-                <Users className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="font-display font-semibold mb-1">Find a Mentor</h3>
-              <p className="text-sm text-muted-foreground mb-3">
-                Book expert sessions
-              </p>
-              <div className="flex items-center text-primary text-sm font-medium">
-                Browse mentors <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
-      </div>
-
-      {/* Dashboard Link */}
-      <Card className="glass-card border-secondary/30 bg-gradient-to-r from-secondary/5 via-transparent to-primary/5">
-        <CardContent className="p-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary/30 to-primary/30 flex items-center justify-center">
-                <Sparkles className="w-7 h-7 text-primary" />
-              </div>
-              <div>
-                <h3 className="text-lg font-display font-semibold">AI-Powered Dashboard</h3>
-                <p className="text-sm text-muted-foreground">
-                  View personalized recommendations, courses, jobs, and more based on your profile
-                </p>
-              </div>
-            </div>
-            <Link to="/dashboard">
-              <Button className="btn-gradient shrink-0">
-                <CheckCircle2 className="w-4 h-4 mr-2" /> View Dashboard
-              </Button>
+            <Link to="/mentors">
+              <Card className="glass-card-hover border-border/30 h-full cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4 group-hover:neon-glow-purple group-hover:scale-110 transition-all">
+                    <Users className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="font-display font-semibold mb-1">Find a Mentor</h3>
+                  <p className="text-sm text-muted-foreground mb-3">
+                    Book expert sessions
+                  </p>
+                  <div className="flex items-center text-primary text-sm font-medium">
+                    Browse mentors <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </CardContent>
+              </Card>
             </Link>
           </div>
-        </CardContent>
-      </Card>
+
+          {/* Dashboard Link */}
+          <Card className="glass-card border-secondary/30 bg-gradient-to-r from-secondary/5 via-transparent to-primary/5">
+            <CardContent className="p-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary/30 to-primary/30 flex items-center justify-center">
+                    <Sparkles className="w-7 h-7 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-display font-semibold">AI-Powered Dashboard</h3>
+                    <p className="text-sm text-muted-foreground">
+                      View personalized recommendations, courses, jobs, and more based on your profile
+                    </p>
+                  </div>
+                </div>
+                <Link to="/dashboard">
+                  <Button className="btn-gradient shrink-0">
+                    <CheckCircle2 className="w-4 h-4 mr-2" /> View Dashboard
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        </>
+      )}
     </div>
   );
 }
